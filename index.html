@@ -1,1 +1,188 @@
-<p> Htlm file added in local repo</p>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- External CSS File -->
+<link rel="stylesheet" href="style.css">
+
+    <title>My Personal Portfolio</title>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div id="flex">
+            <h1>My Personal Portfolio</h1>
+            <button id="theme-toggle" type="button">
+            Switch to Dark Mode
+            </button>
+        </div>
+
+         <p>Welcome to my personal website!</p>
+
+    </header>
+    
+    <!-- Navigation Menu -->
+    <nav>
+        <a href="#about">About</a> |
+        <a href="#skills">Skills</a> |
+        <a href="#projects">Projects</a> |
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <hr>
+
+    <main>
+
+        <!-- About Section -->
+        <section id="about">
+
+            <h2>About Me</h2>
+
+            <img
+                src="myProImg.png"
+                alt="Profile photograph of a person"
+                width="150">
+
+            <p>
+                Hello! I am a student interested in technology
+                and web development. I enjoy learning new programming
+                languages and creating useful applications.
+                My goal is to become a skilled software developer.
+            </p>
+
+        </section>
+
+        <hr>
+
+        <!-- Skills Section -->
+        <section id="skills">
+
+            <h2>My Skills</h2>
+
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>Java</li>
+            </ul>
+
+        </section>
+
+        <hr>
+
+        <!-- Projects Section -->
+        <section id="projects">
+
+            <h2>My Projects</h2>
+
+            <article>
+                <h3>1. Currency Converter</h3>
+
+                <p>
+                    A currency converter application that converts
+                    one currency into another using exchange rates.
+                </p>
+            </article>
+
+            <article>
+                <h3>2. Digital Clock</h3>
+
+                <p>
+                    A digital clock application that displays
+                    the current time and date.
+                </p>
+            </article>
+
+            <article>
+                <h3>3. Expense Tracker</h3>
+
+                <p>
+                    An expense tracking application that helps
+                    users record and manage their daily expenses.
+                </p>
+            </article>
+
+        </section>
+
+        <hr>
+
+        <!-- Contact Section -->
+        <section id="contact">
+
+            <h2>Contact Me</h2>
+
+            <form novalidate>
+
+                <label for="name">Your Name:</label>
+                <br>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required>
+
+                <br><br>
+
+                <label for="email">Your Email:</label>
+                <br>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+                    <p id="email-error" class="error-message" aria-live="polite"></p>
+
+                <br><br>
+
+                <label for="message">Your Message:</label>
+                <br>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    cols="30"
+                    placeholder="Write your message"
+                    required></textarea>
+
+                <br><br>
+
+                <button type="submit">Send Message</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <hr>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 My Personal Portfolio</p>
+        <p>Created as part of the YuvaIntern Internship Program.</p>
+
+    </footer>
+    <button id="back-to-top" type="button">
+    ↑ Back to Top
+   </button>
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
