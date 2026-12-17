@@ -1,69 +1,93 @@
 // Dark and Light Mode
 
 const themeBtn = document.querySelector("#theme-toggle");
+const themeIcon = document.querySelector("#theme-icon");
 
 themeBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark-mode");
 
-    document.body.classList.toggle("dark-mode");
+    themeBtn.setAttribute("aria-pressed", String(isDark));
+    themeBtn.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
 
-    if (document.body.classList.contains("dark-mode")) {
-        themeBtn.innerText = "Switch to Light Mode";
+    if (themeIcon) {
+        themeIcon.classList.toggle("fa-moon", !isDark);
+        themeIcon.classList.toggle("fa-sun", isDark);
     }
-    else {
-        themeBtn.innerText = "Switch to Dark Mode";
-    }
-
 });
+
 // Contact Form Validation
 
-const contactForm = document.querySelector("#contact form");
+// Web3Forms Contact Form Integration
 
-const emailInput = document.querySelector("#email");
+const contactForm = document.getElementById("contact-form");
+const formResult = document.getElementById("form-result");
 
-const emailError = document.querySelector("#email-error");
+if (contactForm && formResult) {
 
+    contactForm.addEventListener("submit", async function(event) {
 
-contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
 
-    event.preventDefault();
+        const submitButton = document.getElementById("submit-btn");
 
-    const email = emailInput.value.trim();
+        // Show sending message
+        submitButton.disabled = true;
+        formResult.textContent = "Sending your message...";
 
-    if (email === "") {
+        try {
 
-        emailError.innerText = "Email cannot be empty!";
-        emailInput.focus();
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData.entries());
 
-    }
+            const response = await fetch(
+                "https://api.web3forms.com/submit",
+                {
+                    method: "POST",
 
-    else if (!emailInput.checkValidity()) {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
 
-        emailError.innerText = "Please enter a valid email address!";
-        emailInput.focus();
+                    body: JSON.stringify(data)
+                }
+            );
 
-    }
+            const result = await response.json();
 
-    else if (!contactForm.checkValidity()) {
+            if (response.ok && result.success) {
 
-        contactForm.reportValidity();
+                formResult.textContent =
+                    "Thank you! Your message has been sent successfully.";
 
-    }
+                contactForm.reset();
 
-    else {
+            } else {
 
-        emailError.innerText = "";
+                formResult.textContent =
+                    result.message || "Unable to send your message. Please try again.";
 
-        alert("Email format is valid! This demo does not send messages.");
+            }
 
-    }
+        } catch (error) {
 
-});
+            formResult.textContent =
+                "Something went wrong. Please check your internet connection.";
 
-emailInput.addEventListener("input", () => {
+            console.error("Web3Forms error:", error);
 
-    emailError.innerText = "";
+        } finally {
 
-});
+            submitButton.disabled = false;
+
+        }
+
+    });
+
+}
 // Back to Top Button
 
 const topBtn = document.querySelector("#back-to-top");

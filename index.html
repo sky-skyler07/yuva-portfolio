@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 <!-- External CSS File -->
 <link rel="stylesheet" href="style.css">
@@ -19,24 +20,24 @@
 
     <!-- Header Section -->
     <header>
+        <h1>My Personal Portfolio</h1>
+        <p>Welcome to my personal website!</p>
+        
         <div id="flex">
-            <h1>My Personal Portfolio</h1>
-            <button id="theme-toggle" type="button">
-            Switch to Dark Mode
-            </button>
+        <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <i id="theme-icon" class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
         </div>
-
-         <p>Welcome to my personal website!</p>
 
     </header>
     
     <!-- Navigation Menu -->
-    <nav>
-        <a href="#about">About</a> |
-        <a href="#skills">Skills</a> |
-        <a href="#projects">Projects</a> |
-        <a href="#contact">Contact</a>
-    </nav>
+<nav>
+    <a href="#about"><i class="fa-solid fa-user" aria-hidden="true"></i> About</a>
+    <a href="#skills"><i class="fa-solid fa-code" aria-hidden="true"></i> Skills</a>
+    <a href="#projects"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Projects</a>
+    <a href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</a>
+</nav>
 
     <hr>
 
@@ -86,11 +87,10 @@
             <h2>My Projects</h2>
 
             <article>
-                <h3>1. Currency Converter</h3>
+                <h3>1.Expense Tracker</h3>
 
                 <p>
-                    A currency converter application that converts
-                    one currency into another using exchange rates.
+                    An expense tracker application tracks all the expenses in a month
                 </p>
             </article>
 
@@ -103,73 +103,120 @@
                 </p>
             </article>
 
+            <!-- Example inside #projects -->
             <article>
-                <h3>3. Expense Tracker</h3>
-
-                <p>
-                    An expense tracking application that helps
-                    users record and manage their daily expenses.
-                </p>
+            <h3><i class="fa-solid fa-coins" aria-hidden="true"></i> 1. Currency Converter</h3>
+            <p>
+            A currency converter application that converts
+            one currency into another using exchange rates.
+            </p>
             </article>
 
         </section>
 
+        <!-- Resume Section -->
+        <section id="resume" class="resume-section">
+
+        <h2><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> My Resume</h2>
+
+        <p>
+        Want to know more about my education, skills and experience?
+        You can view my resume below.
+        </p>
+
+        <a href="Mohammad_Meraj_Resume_Chat_gpt.pdf"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="resume-button">
+
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+            View My Resume
+
+        </a>
+
+</section>
+
         <hr>
 
         <!-- Contact Section -->
-        <section id="contact">
+<section id="contact">
 
-            <h2>Contact Me</h2>
+    <h2>Contact Me</h2>
 
-            <form novalidate>
+    <form id="contact-form" method="POST">
 
-                <label for="name">Your Name:</label>
-                <br>
+        <!-- Web3Forms Access Key -->
+        <input
+            type="hidden"
+            name="access_key"
+            value="YOUR_ACCESS_KEY_HERE">
 
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your name"
-                    required>
+        <!-- Email Subject -->
+        <input
+            type="hidden"
+            name="subject"
+            value="New Message from My Portfolio Website">
 
-                <br><br>
+        <!-- Website Name -->
+        <input
+            type="hidden"
+            name="from_name"
+            value="My Personal Portfolio">
 
-                <label for="email">Your Email:</label>
-                <br>
+        <!-- Spam Protection -->
+        <input
+            type="checkbox"
+            name="botcheck"
+            style="display:none;">
 
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required>
-                    <p id="email-error" class="error-message" aria-live="polite"></p>
+        <label for="name">Your Name:</label>
+        <br>
 
-                <br><br>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            required>
 
-                <label for="message">Your Message:</label>
-                <br>
+        <br><br>
 
-                <textarea
-                    id="message"
-                    name="message"
-                    rows="5"
-                    cols="30"
-                    placeholder="Write your message"
-                    required></textarea>
+        <label for="email">Your Email:</label>
+        <br>
 
-                <br><br>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required>
 
-                <button type="submit">Send Message</button>
+        <br><br>
 
-            </form>
+        <label for="message">Your Message:</label>
+        <br>
 
-        </section>
+        <textarea
+            id="message"
+            name="message"
+            rows="5"
+            cols="30"
+            placeholder="Write your message"
+            required></textarea>
 
-    </main>
+        <br><br>
 
-    <hr>
+        <button type="submit" id="submit-btn">
+            <i class="fa-solid fa-paper-plane"></i>
+            Send Message
+        </button>
+
+        <!-- Submission Status -->
+        <p id="form-result" role="status" aria-live="polite"></p>
+
+    </form>
+
+</section>
 
     <!-- Footer -->
     <footer>
@@ -178,9 +225,9 @@
         <p>Created as part of the YuvaIntern Internship Program.</p>
 
     </footer>
-    <button id="back-to-top" type="button">
-    ↑ Back to Top
-   </button>
+    <button id="back-to-top" type="button" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Back to Top
+    </button>
     <script src="script.js" defer></script>
 
 </body>
