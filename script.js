@@ -67,8 +67,14 @@ if (contactForm && formResult) {
 
             } else {
 
-                formResult.textContent =
-                    result.message || "Unable to send your message. Please try again.";
+                const errorMessage =
+                result.message ||
+                result.body?.message ||
+                `Request failed. HTTP Status: ${response.status}`;
+
+                formResult.textContent = errorMessage;
+
+                console.error("Web3Forms response:", response.status, result);
 
             }
 
